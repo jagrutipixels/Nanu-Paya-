@@ -37,7 +37,7 @@ const GET_PROPOSAL_DATA = (stats: any, budget: any) => ({
   deliverables: [
     { title: `${stats.reels} Monthly Reels`, description: `Balanced mix of ${stats.halfReels} High-Quality (Cinematic/Talking Head/Product) and ${stats.halfReels} Raw/Light (BTS/Relatable/Fast Edits).`, icon: <Video className="w-6 h-6" /> },
     { title: `${stats.posts} Monthly Posts`, description: `${stats.staticPosts} Static Posts and ${stats.carousels} Carousels focused on brand awareness, processes, testimonials, and product highlights.`, icon: <Layers className="w-6 h-6" /> },
-    { title: "Daily Stories", description: "3–5 daily stories using behind-the-scenes content, polls, Q&As, and product visibility reminders.", icon: <Smartphone className="w-6 h-6" /> }
+    { title: "4-5 Weekly Stories", description: "Weekly stories using behind-the-scenes content, polls, Q&As, and product visibility reminders.", icon: <Smartphone className="w-6 h-6" /> }
   ],
   references: [
     { 
@@ -117,7 +117,7 @@ const GET_PROPOSAL_DATA = (stats: any, budget: any) => ({
     { item: `Batch Shooting (${stats.shootDays} Days)`, price: `₹${(12000 * stats.shootDays).toLocaleString()}`, description: `All content for the month captured during ${stats.shootDays} shoot days (₹12,000/day).` },
     { item: `Video Editing (${stats.reels} Reels)`, price: `₹${(600 * stats.reels).toLocaleString()}`, description: `A balanced mix of High-Quality cinematic reels and Raw/Light reels (₹600/reel).` },
     { item: "Static & Carousel Posts", price: "Complimentary", description: `${stats.staticPosts} Static and ${stats.carousels} Carousel posts provided free of charge.` },
-    { item: "Daily Stories Management", price: "Included", description: "3-5 daily stories using behind-the-scenes content and engagement polls." }
+    { item: "Weekly Stories Management", price: "Complimentary", description: "4-5 weekly stories using behind-the-scenes content and engagement polls." }
   ],
   totalInvestment: `₹${budget.toLocaleString()} / month`,
   paymentTerms: "50% advance payment required to confirm booking and initiate execution. Remaining 50% to be completed as per the agreed cycle."
@@ -202,19 +202,19 @@ const Home = ({ navigate, data }: { navigate: any, data: any }) => (
 );
 
 const StrategyOutput = ({ data }: { data: any }) => (
-  <div className="max-w-6xl mx-auto px-6 py-12">
-    <div className="text-center mb-16">
-      <h2 className="text-4xl font-bold text-slate-900 mb-4">Strategic Approach & Output</h2>
-      <p className="text-lg text-slate-600 max-w-3xl mx-auto">
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div className="text-center mb-12 sm:mb-16">
+      <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Strategic Approach & Output</h2>
+      <p className="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto">
         This 3-month period functions as a trial and optimization phase. Given the seasonal slowdown, our approach maximizes output within a controlled budget, while maintaining content quality and consistency.
       </p>
     </div>
 
-    <h3 className="text-2xl font-bold text-slate-900 mb-8 border-b border-slate-200 pb-4">Core Objectives</h3>
-    <div className="grid md:grid-cols-2 gap-8 mb-16">
+    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-6 sm:mb-8 border-b border-slate-200 pb-4">Core Objectives</h3>
+    <div className="grid md:grid-cols-2 gap-6 sm:gap-8 mb-12 sm:mb-16">
       {data.objectives.map((obj: any, index: number) => (
-        <div key={index} className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow group">
-          <div className="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+        <div key={index} className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow group">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform">
             {obj.icon}
           </div>
           <h4 className="text-xl font-bold text-slate-900 mb-3">{obj.title}</h4>
@@ -223,10 +223,10 @@ const StrategyOutput = ({ data }: { data: any }) => (
       ))}
     </div>
 
-    <h3 className="text-2xl font-bold text-slate-900 mb-8 border-b border-slate-200 pb-4">Monthly Content Output</h3>
-    <div className="grid md:grid-cols-3 gap-8">
+    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-6 sm:mb-8 border-b border-slate-200 pb-4">Monthly Content Output</h3>
+    <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
       {data.deliverables.map((item: any, index: number) => (
-        <div key={index} className="bg-slate-900 p-8 rounded-2xl shadow-lg border border-slate-800 text-white relative overflow-hidden group">
+        <div key={index} className="bg-slate-900 p-6 sm:p-8 rounded-2xl shadow-lg border border-slate-800 text-white relative overflow-hidden group">
           <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-white/5 rounded-full blur-2xl group-hover:bg-indigo-500/20 transition-colors"></div>
           <div className="w-12 h-12 bg-white/10 text-indigo-400 rounded-xl flex items-center justify-center mb-6">
             {item.icon}
@@ -240,22 +240,22 @@ const StrategyOutput = ({ data }: { data: any }) => (
 );
 
 const References = ({ data }: { data: any }) => (
-  <div className="max-w-6xl mx-auto px-6 py-12">
-    <div className="text-center mb-16">
-      <h2 className="text-4xl font-bold text-slate-900 mb-4">Content References</h2>
-      <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div className="text-center mb-12 sm:mb-16">
+      <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Content References</h2>
+      <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
         Curated examples showcasing the visual quality, formats, and aesthetic direction planned for Nanu Paya.
       </p>
     </div>
 
-    <div className="grid md:grid-cols-3 gap-8">
+    <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
       {data.references.map((item: any, index: number) => (
         <a 
           key={index}
           href={item.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="group bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:border-indigo-100 transition-all flex flex-col h-full"
+          className="group bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:border-indigo-100 transition-all flex flex-col h-full"
         >
           <div className="flex items-center justify-between mb-6">
             <div className="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -283,16 +283,16 @@ const References = ({ data }: { data: any }) => (
 );
 
 const Execution = ({ data }: { data: any }) => (
-  <div className="max-w-5xl mx-auto px-6 py-12">
-    <div className="text-center mb-16">
-      <h2 className="text-4xl font-bold text-slate-900 mb-4">Production & Execution Model</h2>
-      <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+  <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+    <div className="text-center mb-12 sm:mb-16">
+      <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Production & Execution Model</h2>
+      <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
         A streamlined workflow designed to ensure clear visibility, organization, and timely content publishing.
       </p>
     </div>
 
-    <div className="grid md:grid-cols-2 gap-8">
-      <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+    <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
+      <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100">
         <div className="flex items-center gap-4 mb-6">
           <div className="p-3 bg-indigo-50 text-indigo-600 rounded-lg">
             <Camera className="w-6 h-6" />
@@ -310,7 +310,7 @@ const Execution = ({ data }: { data: any }) => (
         </ul>
       </div>
 
-      <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+      <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100">
         <div className="flex items-center gap-4 mb-6">
           <div className="p-3 bg-indigo-50 text-indigo-600 rounded-lg">
             <Settings className="w-6 h-6" />
@@ -332,16 +332,16 @@ const Execution = ({ data }: { data: any }) => (
 );
 
 const Timeline = ({ data }: { data: any }) => (
-  <div className="max-w-4xl mx-auto px-6 py-12">
+  <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5 }}
-      className="text-center mb-16"
+      className="text-center mb-12 sm:mb-16"
     >
-      <h2 className="text-4xl font-bold text-slate-900 mb-4">Project Roadmap & Timeline</h2>
-      <p className="text-lg text-slate-600">A clear, transparent timeline for the next {data.project.estimatedDuration}.</p>
+      <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Project Roadmap & Timeline</h2>
+      <p className="text-base sm:text-lg text-slate-600">A clear, transparent timeline for the next {data.project.estimatedDuration}.</p>
     </motion.div>
 
     <motion.div 
@@ -349,7 +349,7 @@ const Timeline = ({ data }: { data: any }) => (
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay: 0.1 }}
-      className="bg-indigo-50 border border-indigo-100 rounded-2xl p-6 mb-16 flex flex-col md:flex-row gap-8 justify-around items-center shadow-sm"
+      className="bg-indigo-50 border border-indigo-100 rounded-2xl p-5 sm:p-6 mb-12 sm:mb-16 flex flex-col md:flex-row gap-6 sm:gap-8 justify-around items-center shadow-sm"
     >
       {data.keyDates.map((date: any, index: number) => (
         <div key={index} className="text-center w-full md:w-auto">
@@ -378,7 +378,7 @@ const Timeline = ({ data }: { data: any }) => (
           </div>
           
           {/* Content Card */}
-          <div className="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] p-6 rounded-2xl bg-white shadow-sm border border-slate-100 hover:border-indigo-200 hover:shadow-md transition-all duration-300">
+          <div className="w-[calc(100%-3.5rem)] sm:w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] p-5 sm:p-6 rounded-2xl bg-white shadow-sm border border-slate-100 hover:border-indigo-200 hover:shadow-md transition-all duration-300">
             <div className="flex flex-col gap-2 mb-3">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-slate-100 text-slate-700 font-semibold text-xs w-fit">
                 <Clock className="w-3.5 h-3.5" />
@@ -407,14 +407,14 @@ const Timeline = ({ data }: { data: any }) => (
 
 const Pricing = ({ data, budget, setBudget }: { data: any, budget: number, setBudget: (b: number) => void }) => {
   return (
-    <div className="max-w-4xl mx-auto px-6 py-12">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
       <div className="text-center mb-12">
-        <h2 className="text-4xl font-bold text-slate-900 mb-4">Investment Summary</h2>
-        <p className="text-lg text-slate-600">Transparent monthly pricing to bring the vision to life.</p>
+        <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Investment Summary</h2>
+        <p className="text-base sm:text-lg text-slate-600">Transparent monthly pricing to bring the vision to life.</p>
       </div>
 
       {/* Interactive Budget Slider */}
-      <div className="mb-12 bg-white p-8 rounded-3xl shadow-md border border-indigo-50 max-w-2xl mx-auto">
+      <div className="mb-12 bg-white p-6 sm:p-8 rounded-3xl shadow-md border border-indigo-50 max-w-2xl mx-auto">
         <label className="block text-sm font-bold text-indigo-900 mb-6 uppercase tracking-wider text-center">
           Customize Your Monthly Content Plan
         </label>
@@ -439,29 +439,29 @@ const Pricing = ({ data, budget, setBudget }: { data: any, budget: number, setBu
       </div>
 
       <div className="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
-        <div className="p-8 md:p-10 space-y-6">
+        <div className="p-6 sm:p-8 md:p-10 space-y-6">
           {data.pricing.map((item: any, index: number) => (
-            <div key={index} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 last:border-0 last:pb-0 transition-all duration-300">
+            <div key={index} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-6 border-b border-slate-100 last:border-0 last:pb-0 transition-all duration-300">
               <div>
-                <h3 className="text-xl font-bold text-slate-900">{item.item}</h3>
-                <p className="text-slate-500 mt-1">{item.description}</p>
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900">{item.item}</h3>
+                <p className="text-sm sm:text-base text-slate-500 mt-1">{item.description}</p>
               </div>
-              <div className="text-right shrink-0">
-                <span className="text-2xl font-bold text-indigo-600">{item.price}</span>
+              <div className="text-left sm:text-right shrink-0">
+                <span className="text-xl sm:text-2xl font-bold text-indigo-600">{item.price}</span>
               </div>
             </div>
           ))}
           
-          <div className="mt-8 pt-6 border-t border-slate-100 bg-slate-50 -mx-8 md:-mx-10 px-8 md:px-10 pb-6">
-            <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-2">Payment Terms</h4>
-            <p className="text-slate-600 text-sm leading-relaxed">{data.paymentTerms}</p>
+          <div className="mt-6 sm:mt-8 pt-6 border-t border-slate-100 bg-slate-50 -mx-6 sm:-mx-8 md:-mx-10 px-6 sm:px-8 md:px-10 pb-6">
+            <h4 className="text-xs sm:text-sm font-semibold text-slate-900 uppercase tracking-wider mb-2">Payment Terms</h4>
+            <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">{data.paymentTerms}</p>
           </div>
         </div>
         
-        <div className="bg-slate-900 p-8 md:p-10 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div>
-            <p className="text-slate-400 font-medium uppercase tracking-wider text-sm mb-1">Total Monthly Investment</p>
-            <p className="text-4xl font-black text-white">{data.totalInvestment}</p>
+        <div className="bg-slate-900 p-6 sm:p-8 md:p-10 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="w-full sm:w-auto text-center sm:text-left">
+            <p className="text-slate-400 font-medium uppercase tracking-wider text-xs sm:text-sm mb-1">Total Monthly Investment</p>
+            <p className="text-3xl sm:text-4xl font-black text-white">{data.totalInvestment}</p>
           </div>
           <button 
             onClick={() => window.open('https://www.icreatepixels.in', '_blank')}
